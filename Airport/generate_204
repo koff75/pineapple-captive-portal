@@ -1,0 +1,55 @@
+<?php
+/**
+ * Endpoint pour Android et autres systèmes
+ * Retourne 204 si authentifié, sinon redirige vers l'authentification
+ */
+require_once('config.php');
+require_once('helper.php');
+
+setNoCacheHeaders();
+
+// Vérifier l'authentification avec la fonction centralisée
+$clientIP = $_SERVER['REMOTE_ADDR'];
+$clientMAC = getClientMac($clientIP);
+$isAuthenticated = isClientAuthenticated();
+
+// Vérification additionnelle via les fichiers d'autorisation
+$authorizedFiles = [
+    '/tmp/authorized_clients.txt',
+    '/tmp/internet_clients.txt',
+    '/tmp/authorized_macs.txt'
+];
+
+$isInAuthorizedList = false;
+foreach ($authorizedFiles as $authFile) {
+    if (file_exists($authFile)) {
+        $content = file_get_contents($authFile);
+        if (strpos($content, $clientMAC) !== false) {
+            $isInAuthorizedList = true;
+            break;
+        }
+    }
+}
+
+// Client authentifié si l'une des méthodes le confirme
+$finalAuthStatus = $isAuthenticated || $isInAuthorizedList;
+
+if ($finalAuthStatus) {
+    // AUTHENTIFIÉ → Retourner 204 No Content pour Android
+    header("HTTP/1.1 204 No Content");
+    header("Content-Length: 0");
+    
+    // Log pour debug
+    writeLog("generate_204: CLIENT AUTHENTIFIÉ - MAC: $clientMAC, IP: $clientIP", 'SUCCESS');
+    
+    exit();
+} else {
+    // PAS AUTHENTIFIÉ → Rediriger vers la page d'authentification
+    
+    // Log pour debug
+    writeLog("generate_204: CLIENT NON AUTHENTIFIÉ - Redirection vers auth - MAC: $clientMAC", 'INFO');
+    
+    header("Location: default.php");
+    exit();
+}
+?> 

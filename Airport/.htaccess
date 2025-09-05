@@ -1,0 +1,88 @@
+# Configuration du portail captif pour redirection automatique
+# Désactive la mise en cache
+Header always set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+Header always set Pragma "no-cache"
+Header always set Expires "0"
+
+# Active la compression gzip
+<IfModule mod_deflate.c>
+    # Compresser les fichiers texte
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/x-javascript
+</IfModule>
+
+# Règles de redirection pour la détection automatique des portails captifs
+RewriteEngine On
+
+# IMPORTANT: Redirection pour Apple (iOS/macOS) vers hotspot-detect.php pour gestion intelligente
+# Ces endpoints doivent être traités par hotspot-detect.php qui vérifie l'authentification
+RewriteCond %{REQUEST_URI} ^/hotspot-detect\.html$ [OR]
+RewriteCond %{REQUEST_URI} ^/library/test/success\.html$ [OR]
+RewriteCond %{REQUEST_URI} ^/success\.txt$
+RewriteRule .* hotspot-detect.php [L]
+
+# CORRIGÉ: Redirection pour Android vers generate_204 (pas default.php!)
+# generate_204 vérifie l'authentification et retourne 204 si authentifié
+RewriteCond %{REQUEST_URI} ^/generate_204$ [OR]
+RewriteCond %{REQUEST_URI} ^/gen_204$
+RewriteRule .* generate_204 [L]
+
+# Redirection pour Windows connecttest.txt
+RewriteCond %{REQUEST_URI} ^/ncsi\.txt$ [OR]
+RewriteCond %{REQUEST_URI} ^/connecttest\.txt$
+RewriteRule .* hotspot-detect.php [L]
+
+# CORRIGÉ: Règles de redirection pour le trafic externe avec exceptions importantes
+# Exclure les adresses IP locales ET les endpoints de test critiques
+RewriteCond %{HTTP_HOST} !^192\.168\. [NC]
+RewriteCond %{HTTP_HOST} !^10\. [NC]
+RewriteCond %{HTTP_HOST} !^172\.(1[6-9]|2[0-9]|3[0-1])\. [NC]
+RewriteCond %{REQUEST_URI} !^/default\.php$
+RewriteCond %{REQUEST_URI} !^/checking\.php$
+RewriteCond %{REQUEST_URI} !^/correct\.php$
+RewriteCond %{REQUEST_URI} !^/incorrect\.php$
+RewriteCond %{REQUEST_URI} !^/visited\.php$
+RewriteCond %{REQUEST_URI} !^/run_test\.php$
+RewriteCond %{REQUEST_URI} !^/hotspot-detect\.php$
+RewriteCond %{REQUEST_URI} !^/generate_204$
+RewriteCond %{REQUEST_URI} !^/gen_204$
+RewriteCond %{REQUEST_URI} !^/logs-viewer\.php$
+RewriteCond %{REQUEST_URI} !^/quick-logs\.php$
+RewriteCond %{REQUEST_URI} !^/debug_log\.php$
+RewriteCond %{REQUEST_URI} !^/diagnostic\.php$
+RewriteCond %{REQUEST_URI} !^/test-connectivity\.php$
+RewriteCond %{REQUEST_URI} !^/quick-test\.php$
+RewriteCond %{REQUEST_URI} !^/config\.php$
+RewriteCond %{REQUEST_URI} !^/captiveportal/
+RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|gif|ico|woff|woff2)$
+RewriteRule .* /default.php [R=302,L]
+
+# CORRIGÉ: Règle finale avec exceptions pour les endpoints de test
+# Cette règle ne doit PAS rediriger les endpoints de test critiques
+RewriteCond %{REQUEST_URI} !^/default\.php$
+RewriteCond %{REQUEST_URI} !^/checking\.php$
+RewriteCond %{REQUEST_URI} !^/correct\.php$
+RewriteCond %{REQUEST_URI} !^/incorrect\.php$
+RewriteCond %{REQUEST_URI} !^/visited\.php$
+RewriteCond %{REQUEST_URI} !^/run_test\.php$
+RewriteCond %{REQUEST_URI} !^/hotspot-detect\.php$
+RewriteCond %{REQUEST_URI} !^/generate_204$
+RewriteCond %{REQUEST_URI} !^/gen_204$
+RewriteCond %{REQUEST_URI} !^/logs-viewer\.php$
+RewriteCond %{REQUEST_URI} !^/quick-logs\.php$
+RewriteCond %{REQUEST_URI} !^/debug_log\.php$
+RewriteCond %{REQUEST_URI} !^/diagnostic\.php$
+RewriteCond %{REQUEST_URI} !^/test-connectivity\.php$
+RewriteCond %{REQUEST_URI} !^/quick-test\.php$
+RewriteCond %{REQUEST_URI} !^/config\.php$
+RewriteCond %{REQUEST_URI} !^/captiveportal/
+RewriteCond %{REQUEST_URI} !\.(css|js|png|jpg|jpeg|gif|ico|woff|woff2)$
+# IMPORTANT: Ne rediriger vers default.php que si ce n'est pas un endpoint de test
+RewriteRule ^(.*)$ /default.php [R=302,L] 

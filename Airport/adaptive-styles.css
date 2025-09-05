@@ -1,0 +1,346 @@
+/* CSS adaptatif intelligent pour portail captif */
+
+/* ==============================================
+   OPTIMISATIONS SPÉCIFIQUES PAR APPAREIL
+   ============================================== */
+
+/* iPhone optimizations */
+.device-mobile.brand-apple {
+    -webkit-appearance: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.device-mobile.brand-apple .form-control {
+    font-size: 16px; /* Évite le zoom automatique sur iOS */
+    border-radius: 8px;
+}
+
+.device-mobile.brand-apple .btn {
+    border-radius: 8px;
+    min-height: 44px; /* Taille minimale pour iOS */
+}
+
+/* iPhone X et plus récents (écran avec encoche) */
+.device-mobile.brand-apple.screen-standard .container,
+.device-mobile.brand-apple.screen-large .container {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    padding-top: env(safe-area-inset-top);
+}
+
+/* Petits iPhones (iPhone 5/SE) */
+.screen-small .card {
+    margin: 5px;
+    font-size: 14px;
+}
+
+.screen-small .form-control {
+    padding: 8px 12px;
+}
+
+.screen-small h3 {
+    font-size: 1.3rem;
+}
+
+/* Grands iPhones (Plus/Max models) */
+.screen-large .card {
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+.screen-large .form-control {
+    padding: 12px 16px;
+    font-size: 18px;
+}
+
+/* Android optimizations */
+.device-mobile.os-android {
+    font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.device-mobile.os-android .btn {
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+.device-mobile.os-android .form-control {
+    border-radius: 4px;
+    border-bottom: 2px solid #ddd;
+}
+
+.device-mobile.os-android .form-control:focus {
+    border-bottom-color: orange;
+    box-shadow: none;
+}
+
+/* Samsung specific */
+.brand-samsung .btn-orange {
+    background: linear-gradient(135deg, #ff6b35, #f7931e);
+}
+
+/* Huawei specific */
+.brand-huawei .card {
+    border-radius: 12px;
+}
+
+/* Desktop optimizations */
+.device-desktop {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.device-desktop .container {
+    max-width: 500px;
+}
+
+.device-desktop .card {
+    box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    border-radius: 12px;
+}
+
+.device-desktop .form-control:hover {
+    border-color: #adb5bd;
+}
+
+/* macOS specific */
+.os-macos .btn {
+    border-radius: 6px;
+    font-weight: 400;
+}
+
+.os-macos .form-control {
+    border-radius: 6px;
+}
+
+/* Windows specific */
+.os-windows .btn {
+    border-radius: 2px;
+    font-weight: 400;
+}
+
+.os-windows .card {
+    border-radius: 2px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* ==============================================
+   OPTIMISATIONS PAR NAVIGATEUR
+   ============================================== */
+
+/* Safari optimizations */
+.browser-safari input[type="password"] {
+    font-size: 16px !important; /* Force 16px pour éviter le zoom */
+}
+
+.browser-safari .form-control {
+    -webkit-appearance: none;
+    background-clip: padding-box;
+}
+
+/* Chrome optimizations */
+.browser-chrome .form-control {
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+/* Firefox optimizations */
+.browser-firefox .btn {
+    -moz-user-select: none;
+}
+
+.browser-firefox .form-control::-moz-focus-inner {
+    border: 0;
+}
+
+/* ==============================================
+   THÈME SOMBRE ADAPTATIF
+   ============================================== */
+
+.prefers-dark,
+.dark-theme {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+.prefers-dark body::before,
+.dark-theme body::before {
+    filter: brightness(0.7) contrast(1.2);
+}
+
+.prefers-dark .card,
+.dark-theme .card {
+    background-color: #2d2d2d;
+    border-color: #404040;
+    color: #ffffff;
+}
+
+.prefers-dark .form-control,
+.dark-theme .form-control {
+    background-color: #404040;
+    border-color: #555555;
+    color: #ffffff;
+}
+
+.prefers-dark .form-control::placeholder,
+.dark-theme .form-control::placeholder {
+    color: #aaaaaa;
+}
+
+.prefers-dark .form-control:focus,
+.dark-theme .form-control:focus {
+    background-color: #4a4a4a;
+    border-color: orange;
+    color: #ffffff;
+}
+
+.prefers-dark .text-muted,
+.dark-theme .text-muted {
+    color: #aaaaaa !important;
+}
+
+/* ==============================================
+   ÉCRANS HAUTE RÉSOLUTION
+   ============================================== */
+
+.retina-display img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+@media (-webkit-min-device-pixel-ratio: 3), (min-resolution: 3dppx) {
+    .high-res-bg {
+        background-image: url('splash@3x.png');
+    }
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+    .retina-bg {
+        background-image: url('splash@2x.png');
+    }
+}
+
+/* ==============================================
+   APPAREILS TACTILES
+   ============================================== */
+
+.touch-device .btn {
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.touch-device .form-control {
+    min-height: 44px;
+}
+
+.touch-device .popover-link {
+    padding: 8px;
+    margin: -8px;
+}
+
+/* Améliorer les interactions tactiles */
+.touch-device button,
+.touch-device .btn,
+.touch-device input[type="submit"] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: rgba(0,0,0,0.1);
+}
+
+/* ==============================================
+   ANIMATIONS OPTIMISÉES PAR APPAREIL
+   ============================================== */
+
+/* Animations fluides pour les appareils puissants */
+.retina-display .btn,
+.device-desktop .btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.retina-display .form-control,
+.device-desktop .form-control {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Animations réduites pour les appareils moins puissants */
+.screen-small * {
+    transition-duration: 0.1s !important;
+}
+
+/* ==============================================
+   OPTIMISATIONS DE PERFORMANCE
+   ============================================== */
+
+/* Optimisations GPU pour les animations */
+.device-mobile .btn:hover,
+.device-mobile .btn:focus {
+    transform: translateZ(0);
+    will-change: transform;
+}
+
+/* Prévenir le lag sur les anciens appareils Android */
+.os-android.device-mobile * {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+}
+
+/* ==============================================
+   RESPONSIVE INTELLIGENT
+   ============================================== */
+
+/* Extra small devices (anciens iPhones) */
+@media (max-width: 320px) {
+    .container { padding: 10px; }
+    .card { margin: 5px; }
+    h3 { font-size: 1.2rem; }
+    .btn { font-size: 14px; padding: 8px 16px; }
+}
+
+/* Small devices (iPhone 6/7/8) */
+@media (min-width: 321px) and (max-width: 375px) {
+    .container { padding: 15px; }
+    .card { margin: 10px; }
+}
+
+/* Medium devices (iPhone Plus/Max) */
+@media (min-width: 376px) and (max-width: 414px) {
+    .container { padding: 20px; }
+    .form-control { font-size: 18px; }
+}
+
+/* Large devices (tablets) */
+@media (min-width: 768px) {
+    .container { max-width: 600px; }
+    .card { margin: 30px auto; }
+}
+
+/* ==============================================
+   ÉTATS DE CONNEXION ADAPTÉS
+   ============================================== */
+
+/* Feedback visuel optimisé par appareil */
+.device-mobile #loading-message {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.device-desktop #loading-message {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Spinner adaptatif */
+.loading .btn::after {
+    content: '';
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid transparent;
+    border-top: 2px solid currentColor;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 8px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+} 

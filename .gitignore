@@ -1,0 +1,76 @@
+# Logs et fichiers temporaires
+*.log
+*.tmp
+/tmp/
+logs/
+debug_log.php
+
+# Fichiers de configuration sensibles
+config.local.php
+*.env
+.env
+
+# Fichiers de données et captures
+*.cap
+*.pcap
+loot.txt
+*.txt
+!success.txt
+!connecttest.txt
+
+# Fichiers de session et cache
+sessions/
+cache/
+*.session
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+*~
+
+# Fichiers système
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE et éditeurs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node.js (si utilisé pour le build)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Composer (si utilisé)
+vendor/
+composer.lock
+
+# Fichiers de test et développement
+test/
+tests/
+phpunit.xml
+.phpunit.result.cache
+
+# Fichiers de déploiement
+deploy/
+build/
+
+# Fichiers spécifiques au Pineapple WiFi
+/pineapple/
+/root/log.db
+
+# Fichiers d'authentification temporaires
+*_password_attempt.txt
+*_auth_result.txt
+*_auth_status.txt
+*_aclallow.txt
+
+# Fichiers de diagnostic
+diagnostic.php
+check-result.php
+checking.php
